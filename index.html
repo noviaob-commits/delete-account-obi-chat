@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account – OBI Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #13161e;
+      --border:    #1e2330;
+      --accent:    #4f8ef7;
+      --accent2:   #7c5cfc;
+      --danger:    #f75f5f;
+      --danger2:   #fc5c7d;
+      --text:      #e8eaf0;
+      --muted:     #7b82a0;
+      --pill-bg:   #1a1f2e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0d0f14 0%, #1a0f0f 60%, #0d0f14 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(247,95,95,.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: .04em;
+    }
+    .logo-badge span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--danger);
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #e8eaf0 30%, var(--danger) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* WARNING CARD */
+    .warning-card {
+      background: linear-gradient(135deg, rgba(247,95,95,.08), rgba(252,92,125,.08));
+      border: 1px solid rgba(247,95,95,.2);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .warning-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .warning-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 8px;
+    }
+    .warning-card p { color: #a8adc4; font-size: 14px; margin: 0; }
+
+    /* WHAT GETS DELETED */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+    .info-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    ul { list-style: none; padding: 0; }
+    ul li {
+      color: #a8adc4;
+      padding: 8px 0 8px 28px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      opacity: .7;
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+    }
+    .form-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .form-card .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .field { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #0d0f14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--danger);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    select option { background: #13161e; }
+
+    .confirm-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: rgba(247,95,95,.05);
+      border: 1px solid rgba(247,95,95,.15);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .confirm-row input[type="checkbox"] {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--danger);
+      cursor: pointer;
+    }
+    .confirm-row label {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 14px;
+      color: #a8adc4;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      width: 100%;
+      background: linear-gradient(135deg, var(--danger), var(--danger2));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      letter-spacing: .01em;
+    }
+    .btn-danger:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-danger:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+    /* SUCCESS */
+    .success-msg {
+      display: none;
+      background: linear-gradient(135deg, rgba(79,142,247,.08), rgba(124,92,252,.08));
+      border: 1px solid rgba(79,142,247,.2);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .success-msg .icon { font-size: 36px; margin-bottom: 12px; }
+    .success-msg h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .success-msg p { color: var(--muted); font-size: 14px; }
+
+    /* TIMELINE */
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+    .timeline-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 14px; color: #a8adc4; padding-top: 4px; }
+    .step-text strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .form-card { padding: 24px 20px; }
+      .info-card, .timeline-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="logo-badge"><span></span> OBI Chat</div>
+    <h1>Delete Your Account</h1>
+    <p>We're sorry to see you go. Please fill out the form below and we'll process your request within 30 days.</p>
+  </div>
+
+  <div class="container">
+
+    <!-- WARNING -->
+    <div class="warning-card">
+      <div class="warning-icon">⚠️</div>
+      <div>
+        <h3>This action is permanent</h3>
+        <p>Once your account is deleted, all your data will be permanently removed and cannot be recovered. Please make sure you want to proceed before submitting.</p>
+      </div>
+    </div>
+
+    <!-- WHAT GETS DELETED -->
+    <div class="info-card">
+      <h2>What will be deleted</h2>
+      <ul>
+        <li>Your account profile (name, email, phone number)</li>
+        <li>All chat rooms you created</li>
+        <li>All messages you sent</li>
+        <li>Your membership in all rooms</li>
+        <li>All associated personal data</li>
+      </ul>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2>Account Deletion Request</h2>
+      <p class="subtitle">Fill in your details and we'll handle the rest.</p>
+
+      <div id="deleteForm">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" />
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="Enter the email linked to your account" />
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+968 XXXX XXXX" />
+        </div>
+        <div class="field">
+          <label>Reason for Leaving (Optional)</label>
+          <select id="reason">
+            <option value="">Select a reason...</option>
+            <option>I no longer use the app</option>
+            <option>Privacy concerns</option>
+            <option>I found a better alternative</option>
+            <option>Too many notifications</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Additional Comments (Optional)</label>
+          <textarea id="comments" placeholder="Tell us anything else..."></textarea>
+        </div>
+
+        <div class="confirm-row">
+          <input type="checkbox" id="confirm" onchange="toggleBtn()" />
+          <label for="confirm">I understand that deleting my account is <strong>permanent and irreversible</strong>. All my data will be removed within 30 days.</label>
+        </div>
+
+        <button class="btn-danger" id="submitBtn" disabled onclick="submitRequest()">
+          🗑️ Submit Deletion Request
+        </button>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="icon">✅</div>
+        <h3>Request Received</h3>
+        <p>Your account deletion request has been submitted. We'll process it and send a confirmation to your email within 30 days.</p>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline-card">
+      <h2>What happens next</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Request received</strong> — We get your deletion request immediately.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Verification</strong> — We verify your identity using the details you provided.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Data removal</strong> — All your data is permanently deleted within <strong>30 days</strong>.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Confirmation</strong> — You'll receive a final confirmation email once complete.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 OBI Chat · Questions? Contact us at <a href="mailto:noviaob@gmail.com" style="color:var(--accent)">noviaob@gmail.com</a>
+  </footer>
+
+  <script>
+    function toggleBtn() {
+      const cb = document.getElementById('confirm');
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = !cb.checked;
+    }
+
+    function submitRequest() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const reason  = document.getElementById('reason').value;
+      const comments = document.getElementById('comments').value.trim();
+
+      if (!name || !email) {
+        alert('Please enter your name and email address.');
+        return;
+      }
+
+      const subject = encodeURIComponent('Account Deletion Request – OBI Chat');
+      const body = encodeURIComponent(
+        `Account Deletion Request\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Phone: ${phone || 'Not provided'}\n` +
+        `Reason: ${reason || 'Not specified'}\n` +
+        `Comments: ${comments || 'None'}\n\n` +
+        `Please delete my account and all associated data.`
+      );
+
+      window.location.href = `mailto:noviaob@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('deleteForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
